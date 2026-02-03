@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accès Rapide - EduShare Admin</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 2rem 0;
+        }
+        .card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 1rem 1rem 0 0 !important;
+            padding: 1.5rem;
+        }
+        .account-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .account-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+        .btn-admin { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; }
+        .btn-teacher { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; }
+        .btn-student { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border: none; }
+        .copy-btn {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .copy-btn:hover {
+            color: #667eea !important;
+        }
+        .badge-role {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            
+            <!-- Header Card -->
+            <div class="card mb-4">
+                <div class="card-header text-center">
+                    <h1 class="mb-2">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        EduShare - Accès Rapide
+                    </h1>
+                    <p class="mb-0">Connexion rapide aux différents espaces</p>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="mb-3">
+                        <i class="fas fa-rocket text-primary me-2"></i>
+                        Accès en 1 Clic
+                    </h5>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="login-admin.php" class="btn btn-admin text-white btn-lg flex-fill">
+                            <i class="fas fa-user-shield me-2"></i>
+                            Connexion Auto Admin
+                        </a>
+                        <a href="connexion.php" class="btn btn-outline-primary btn-lg flex-fill">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            Connexion Manuelle
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Account -->
+            <div class="account-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-shield text-danger me-2"></i>
+                        Administrateur
+                    </h4>
+                    <span class="badge badge-role bg-danger">Admin</span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Email</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="admin@edushare.dz" id="admin-email" readonly>
+                            <button class="btn btn-outline-secondary copy-btn" onclick="copyText('admin-email')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Mot de passe</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="admin123" id="admin-pass" readonly>
+                            <button class="btn btn-outline-secondary copy-btn" onclick="copyText('admin-pass')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="login-admin.php" class="btn btn-admin text-white">
+                        <i class="fas fa-sign-in-alt me-2"></i>Connexion Auto
+                    </a>
+                    <a href="admin/dashboard.php" class="btn btn-outline-danger">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Teacher Account -->
+            <div class="account-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-chalkboard-teacher text-success me-2"></i>
+                        Enseignant
+                    </h4>
+                    <span class="badge badge-role bg-success">Enseignant</span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Email</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="enseignant@edushare.dz" id="teacher-email" readonly>
+                            <button class="btn btn-outline-secondary copy-btn" onclick="copyText('teacher-email')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Mot de passe</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="enseignant123" id="teacher-pass" readonly>
+                            <button class="btn btn-outline-secondary copy-btn" onclick="copyText('teacher-pass')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="connexion.php" class="btn btn-teacher text-white">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+                    </a>
+                    <a href="enseignant/dashboard.php" class="btn btn-outline-success">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Student Account -->
+            <div class="account-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-graduate text-primary me-2"></i>
+                        Étudiant
+                    </h4>
+                    <span class="badge badge-role bg-primary">Étudiant</span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Email</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="etudiant@edushare.dz" id="student-email" readonly>
+                            <button class="btn btn-outline-secondary copy-btn" onclick="copyText('student-email')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Mot de passe</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" value="etudiant123" id="student-pass" readonly>
+                            <button class="btn btn-outline-secondary copy-btn" onclick="copyText('student-pass')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="connexion.php" class="btn btn-student text-white">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+                    </a>
+                    <a href="etudiant/dashboard.php" class="btn btn-outline-primary">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="mb-3">
+                        <i class="fas fa-info-circle text-info me-2"></i>
+                        Informations Importantes
+                    </h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Les identifiants sont copiables en cliquant sur l'icône de copie
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            La connexion auto admin vous connecte directement
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Tous les comptes sont pour test uniquement
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                            <strong>Important:</strong> Supprimez les fichiers de test avant la production
+                        </li>
+                        <li class="mb-0">
+                            <i class="fas fa-book text-primary me-2"></i>
+                            Guide complet disponible dans <code>ACCES_ADMIN.md</code>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-4 text-white">
+                <p class="mb-0">
+                    <i class="fas fa-code me-2"></i>
+                    Développé par NEHARI Mohamed & NAIMI Ikbal Salah Eddine
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyText(id) {
+        const input = document.getElementById(id);
+        input.select();
+        input.setSelectionRange(0, 99999); // Pour mobile
+        
+        navigator.clipboard.writeText(input.value).then(() => {
+            // Animation de succès
+            const btn = event.target.closest('.copy-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check text-success"></i>';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 1500);
+        });
+    }
+
+    // Animation au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.account-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 150);
+        });
+    });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

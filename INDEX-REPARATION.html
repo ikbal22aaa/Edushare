@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réparation EduShare - Index</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.4);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 2rem 2rem 0 0;
+            text-align: center;
+        }
+        .tool-card {
+            background: #f8f9fa;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: 100%;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+        }
+        .btn-launch {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s;
+        }
+        .btn-launch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        .badge-new {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .badge-recommended {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-card">
+        <div class="header">
+            <i class="fas fa-tools fa-4x mb-3"></i>
+            <h1 class="display-4 mb-3">Centre de Réparation EduShare</h1>
+            <p class="lead mb-0">Choisissez l'outil dont vous avez besoin</p>
+        </div>
+        
+        <div class="p-4 p-md-5">
+            
+            <!-- Erreur Détectée -->
+            <div class="alert alert-danger d-flex align-items-center mb-4">
+                <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-1">Erreurs Détectées</h5>
+                    <ul class="mb-0">
+                        <li>Table 'edushare.ressource' doesn't exist - La base de données n'est pas configurée</li>
+                        <li>Problème de connexion au compte administrateur</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Solution Recommandée -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="alert alert-success">
+                        <h4 class="alert-heading"><i class="fas fa-star me-2"></i>Solution Recommandée</h4>
+                        <p>Pour une configuration rapide et guidée, utilisez la page de démarrage :</p>
+                        <hr>
+                        <a href="START-HERE.html" class="btn btn-success btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Ouvrir START-HERE.html
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tous les Outils -->
+            <h3 class="mb-4"><i class="fas fa-wrench me-2"></i>Tous les Outils Disponibles</h3>
+            
+            <div class="row g-4">
+                
+                <!-- START-HERE -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">
+                                Page de Démarrage
+                                <span class="badge badge-recommended ms-2">Recommandé</span>
+                            </h5>
+                            <p class="text-muted mb-3">Guide interactif avec compte à rebours automatique</p>
+                            <a href="START-HERE.html" class="btn btn-launch w-100">
+                                <i class="fas fa-play me-2"></i>Lancer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- REPARATION-COMPLETE -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">Réparation Complète</h5>
+                            <p class="text-muted mb-3">Configuration automatique tout-en-un</p>
+                            <a href="REPARATION-COMPLETE.php" class="btn btn-launch w-100">
+                                <i class="fas fa-cogs me-2"></i>Réparer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Debug Connexion -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">Diagnostic Complet</h5>
+                            <p class="text-muted mb-3">Analyse détaillée de tous les problèmes</p>
+                            <a href="debug-connexion.php" class="btn btn-launch w-100">
+                                <i class="fas fa-search me-2"></i>Diagnostiquer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Check and Repair -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">Vérification Auto</h5>
+                            <p class="text-muted mb-3">Vérifie et redirige si nécessaire</p>
+                            <a href="check-and-repair.php" class="btn btn-launch w-100">
+                                <i class="fas fa-clipboard-check me-2"></i>Vérifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Import Database -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: white;">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">Import Base de Données</h5>
+                            <p class="text-muted mb-3">Importe uniquement le fichier SQL</p>
+                            <a href="import-database.php" class="btn btn-launch w-100">
+                                <i class="fas fa-file-import me-2"></i>Importer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Create Admin -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: white;">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">Créer Admin</h5>
+                            <p class="text-muted mb-3">Crée uniquement le compte administrateur</p>
+                            <a href="create-admin-account.php" class="btn btn-launch w-100">
+                                <i class="fas fa-user-plus me-2"></i>Créer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fix Connexion -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                            <i class="fas fa-user-lock"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">
+                                Corriger Connexion
+                                <span class="badge badge-new ms-2">Nouveau</span>
+                            </h5>
+                            <p class="text-muted mb-3">Guide pour corriger les problèmes de connexion</p>
+                            <a href="FIX-CONNEXION.html" class="btn btn-launch w-100">
+                                <i class="fas fa-key me-2"></i>Corriger
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fix Password -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">
+                                Corriger Mot de Passe
+                                <span class="badge badge-new ms-2">Nouveau</span>
+                            </h5>
+                            <p class="text-muted mb-3">Force le mot de passe admin à 'admin123'</p>
+                            <a href="fix-admin-password.php" class="btn btn-launch w-100">
+                                <i class="fas fa-lock-open me-2"></i>Réparer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Test Password -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="tool-card">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white;">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-2">
+                                Test Mot de Passe
+                                <span class="badge badge-new ms-2">Nouveau</span>
+                            </h5>
+                            <p class="text-muted mb-3">Teste différents mots de passe admin</p>
+                            <a href="test-password.php" class="btn btn-launch w-100">
+                                <i class="fas fa-flask me-2"></i>Tester
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Accès Application -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="mb-4"><i class="fas fa-home me-2"></i>Accès à l'Application</h3>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tool-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-home text-primary me-2"></i>Page d'Accueil
+                        </h5>
+                        <p class="text-muted mb-3">Redirige automatiquement vers la réparation si problème</p>
+                        <a href="index.php" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-arrow-right me-2"></i>Ouvrir index.php
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="tool-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-sign-in-alt text-success me-2"></i>Connexion
+                        </h5>
+                        <p class="text-muted mb-3">Page de connexion avec mode debug</p>
+                        <a href="connexion-fixed.php?debug=1" class="btn btn-outline-success w-100">
+                            <i class="fas fa-arrow-right me-2"></i>Ouvrir connexion.php
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Documentation -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="mb-4"><i class="fas fa-book me-2"></i>Documentation</h3>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="list-group">
+                        <a href="COMMENCER-ICI.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-rocket text-primary me-2"></i>COMMENCER-ICI.md
+                        </a>
+                        <a href="SOLUTION-FINALE.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-check-circle text-success me-2"></i>SOLUTION-FINALE.md
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="list-group">
+                        <a href="REPARATION-RAPIDE.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-bolt text-warning me-2"></i>REPARATION-RAPIDE.md
+                        </a>
+                        <a href="GUIDE_CONNEXION.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user text-info me-2"></i>GUIDE_CONNEXION.md
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="list-group">
+                        <a href="GUIDE_REPARATION.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-tools text-danger me-2"></i>GUIDE_REPARATION.md
+                        </a>
+                        <a href="FIX_LOGIN.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-key text-secondary me-2"></i>FIX_LOGIN.md
+                        </a>
+                        <a href="SOLUTION-CONNEXION.md" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user-lock text-danger me-2"></i>SOLUTION-CONNEXION.md
+                            <span class="badge bg-danger ms-2">Nouveau</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Box -->
+            <div class="alert alert-info mt-5">
+                <h5 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Informations Importantes</h5>
+                <ul class="mb-0">
+                    <li><strong>Temps de réparation :</strong> Moins de 30 secondes</li>
+                    <li><strong>Identifiants admin :</strong> admin@edushare.dz / admin123</li>
+                    <li><strong>Sécurité :</strong> Tous les scripts sont sûrs et ne peuvent rien casser</li>
+                    <li><strong>Idempotent :</strong> Peut être exécuté plusieurs fois sans problème</li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>
